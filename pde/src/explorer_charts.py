@@ -158,7 +158,7 @@ def flow_diagram(data, frame, selected, *, mode="Concentration", page_url=None):
     levels = {name: quantity_level(value, peaks[name]) for name, value in values.items()}
     fig = chart(410)
     # Embed the asset for standalone charts where Streamlit has no browser URL.
-    anatomy_source = urljoin(page_url.rstrip("/")+"/", ANATOMY_IMAGE) if page_url else embedded_anatomy_image()
+    anatomy_source = embedded_anatomy_image()
     anatomy_layout = dict(xref="x", yref="y", x=142, y=505, sizex=316, sizey=399.35,
                           sizing="stretch", layer="below")
     fig.add_layout_image(source=anatomy_source, **anatomy_layout)
